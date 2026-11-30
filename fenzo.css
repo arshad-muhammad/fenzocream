@@ -1126,6 +1126,29 @@ a {
   transform: scale(0.97);
 }
 
+.btn-card-buy {
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ruby);
+  background: var(--ruby);
+  color: var(--text-light);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-card-buy:hover {
+  background: var(--ruby-bright);
+  border-color: var(--ruby-bright);
+  transform: translateY(-1px);
+}
+
+.btn-card-buy:active {
+  transform: scale(0.98);
+}
+
 /* ==========================================================================
    5. TESTIMONIAL GRADIENT SHOWCASE
    ========================================================================== */
@@ -1704,6 +1727,29 @@ a {
 }
 
 .btn-modal-add:active {
+  transform: scale(0.98);
+}
+
+.btn-modal-buy {
+  margin-top: 0.65rem;
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--ruby);
+  color: var(--text-light);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-modal-buy:hover {
+  background: var(--ruby-bright);
+}
+
+.btn-modal-buy:active {
   transform: scale(0.98);
 }
 

@@ -11,6 +11,8 @@
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const WHATSAPP_URL = 'https://wa.me/8801334063329';
+
   // --- Cart State ---
   const cartState = {
     items: [
@@ -238,9 +240,7 @@
         const key = heroSlideKeys[heroSlideIdx];
         const prod = products[key];
         if (!prod) return;
-        addToCart(prod, 1);
-        openCart();
-        showToast(`Added ${prod.name} to your bag`);
+        buyProductOnWhatsApp(prod, 1);
       });
     }
   }
@@ -294,6 +294,15 @@
       });
     });
 
+    document.querySelectorAll('[data-buy-now]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-buy-now');
+        const prod = products[key];
+        if (!prod) return;
+        buyProductOnWhatsApp(prod, 1);
+      });
+    });
+
     document.querySelectorAll('[data-inspect-product]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-inspect-product');
@@ -309,6 +318,7 @@
     const qtyPlus = document.getElementById('modal-qty-plus');
     const qtyVal = document.getElementById('modal-qty-val');
     const addBtn = document.getElementById('modal-add-btn');
+    const buyBtn = document.getElementById('modal-buy-btn');
 
     if (backdrop) backdrop.addEventListener('click', closeProductModal);
     if (closeBtn) closeBtn.addEventListener('click', closeProductModal);
@@ -337,6 +347,15 @@
         closeProductModal();
         openCart();
         showToast(`Added ${modalQty}× ${prod.name} to your bag`);
+      });
+    }
+
+    if (buyBtn) {
+      buyBtn.addEventListener('click', () => {
+        const prod = products[activeModalKey];
+        if (!prod) return;
+        buyProductOnWhatsApp(prod, modalQty);
+        closeProductModal();
       });
     }
   }
@@ -550,14 +569,12 @@
     if (checkoutBtn) {
       checkoutBtn.addEventListener('click', () => {
         if (cartState.items.length === 0) return;
-        const total = cartState.items
-          .reduce((sum, item) => sum + item.price * item.qty, 0)
-          .toFixed(2);
+        openWhatsAppOrder(cartState.items);
         if (checkoutStatus) {
-          checkoutStatus.textContent = `Demo checkout ready ($${total}). Connect your payment provider to complete orders.`;
+          checkoutStatus.textContent = 'Opening WhatsApp to complete your order...';
           checkoutStatus.style.color = 'var(--ruby)';
         }
-        showToast(`Order summary prepared ($${total})`);
+        showToast('Opening WhatsApp order');
       });
     }
 
@@ -754,6 +771,43 @@
         }
       });
     });
+  }
+
+  function buyProductOnWhatsApp(prod, qty) {
+    openWhatsAppOrder([
+      {
+        name: prod.name,
+        size: prod.volume,
+        price: prod.priceNum,
+        qty: qty
+      }
+    ]);
+    showToast(`Opening WhatsApp for ${prod.name}`);
+  }
+
+  function openWhatsAppOrder(items) {
+    if (!items || items.length === 0) return;
+
+    const lines = items.map((item) => {
+      const lineTotal = (item.price * item.qty).toFixed(2);
+      return `- ${item.name} (${item.size}) x${item.qty} — $${lineTotal}`;
+    });
+
+    const total = items
+      .reduce((sum, item) => sum + item.price * item.qty, 0)
+      .toFixed(2);
+
+    const message = [
+      'Hello FENZO, I would like to buy:',
+      ...lines,
+      `Total: $${total}`
+    ].join('\n');
+
+    const url = `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+    const popup = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      window.location.href = url;
+    }
   }
 
   // --- Toast Notification ---
