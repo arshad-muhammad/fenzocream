@@ -20,12 +20,12 @@
         id: 'fenzo-hydra-luxe',
         name: 'Hydra-Luxe Recovery Cream',
         size: '50ml / 1.7 fl oz',
-        price: 54.0,
+        price: 1999,
         qty: 1,
         image: 'images/cream-hydra.jpg'
       }
     ],
-    freeShippingThreshold: 75.0
+    freeShippingThreshold: 2999
   };
 
   // --- Product Catalog ---
@@ -34,8 +34,8 @@
       id: 'fenzo-hydra-luxe',
       name: 'Hydra-Luxe Recovery Cream',
       category: 'Deep Barrier Defense',
-      price: '$54.00',
-      priceNum: 54.0,
+      price: '₹1999',
+      priceNum: 1999,
       image: 'images/cream-hydra.jpg',
       heroImage: 'images/hero-cream.png',
       isCutout: true,
@@ -57,8 +57,8 @@
       id: 'fenzo-peptide-radiance',
       name: 'Cellular Peptide Radiance Cream',
       category: 'Collagen & Firming Matrix',
-      price: '$58.00',
-      priceNum: 58.0,
+      price: '₹1999',
+      priceNum: 1999,
       image: 'images/cream-peptide.jpg',
       heroImage: 'images/cream-peptide.jpg',
       isCutout: false,
@@ -80,8 +80,8 @@
       id: 'fenzo-botanical-night',
       name: 'Botanical Night Infusion Cream',
       category: 'Overnight Cellular Repair',
-      price: '$62.00',
-      priceNum: 62.0,
+      price: '₹1999',
+      priceNum: 1999,
       image: 'images/cream-botanical.jpg',
       heroImage: 'images/cream-botanical.jpg',
       isCutout: false,
@@ -103,8 +103,8 @@
       id: 'fenzo-radiance-trio',
       name: 'The Fenzo Discovery Trio',
       category: 'Complete 24-Hour Ritual',
-      price: '$148.00',
-      priceNum: 148.0,
+      price: '₹1999',
+      priceNum: 1999,
       image: 'images/cream-trio.jpg',
       heroImage: 'images/cream-trio.jpg',
       haloCode: '3X',
@@ -115,7 +115,7 @@
       benefits: [
         'Complete 24-Hour Day & Night Regimen',
         'Includes All 3 Full-Size Jars (3 × 50ml)',
-        'Save $26 Compared to Individual Jars'
+        'Save ₹3998 Compared to Individual Jars'
       ],
       volume: '3 × 50ml / Complete Set'
     }
@@ -680,7 +680,7 @@
     });
 
     if (subtotalEl) {
-      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      subtotalEl.textContent = formatPrice(subtotal);
     }
 
     const remaining = cartState.freeShippingThreshold - subtotal;
@@ -694,7 +694,7 @@
       if (remaining <= 0) {
         shippingText.innerHTML = '<strong>Free Express Delivery unlocked.</strong>';
       } else {
-        shippingText.innerHTML = `Add <strong>$${remaining.toFixed(2)}</strong> more for complimentary express delivery.`;
+        shippingText.innerHTML = `Add <strong>${formatPrice(remaining)}</strong> more for complimentary express delivery.`;
       }
     }
 
@@ -731,7 +731,7 @@
               <span class="cart-qty-num">${item.qty}</span>
               <button type="button" class="cart-qty-btn plus" data-qty-change="1" data-item-idx="${index}" aria-label="Increase quantity">+</button>
             </div>
-            <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+            <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
           </div>
         </div>
       </div>
@@ -773,6 +773,11 @@
     });
   }
 
+  function formatPrice(amount) {
+    const rounded = Math.round(amount * 100) / 100;
+    return Number.isInteger(rounded) ? `₹${rounded}` : `₹${rounded.toFixed(2)}`;
+  }
+
   function buyProductOnWhatsApp(prod, qty) {
     openWhatsAppOrder([
       {
@@ -789,18 +794,16 @@
     if (!items || items.length === 0) return;
 
     const lines = items.map((item) => {
-      const lineTotal = (item.price * item.qty).toFixed(2);
-      return `- ${item.name} (${item.size}) x${item.qty} — $${lineTotal}`;
+      const lineTotal = formatPrice(item.price * item.qty);
+      return `- ${item.name} (${item.size}) x${item.qty} — ${lineTotal}`;
     });
 
-    const total = items
-      .reduce((sum, item) => sum + item.price * item.qty, 0)
-      .toFixed(2);
+    const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
 
     const message = [
       'Hello FENZO, I would like to buy:',
       ...lines,
-      `Total: $${total}`
+      `Total: ${formatPrice(total)}`
     ].join('\n');
 
     const url = `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
