@@ -3,662 +3,624 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FENZO | Haute Bio-Active Facial Cream & Skincare</title>
+  <title>FENZO | Haute Bio-Active Facial Cream &amp; Skincare</title>
   <meta name="description" content="Cellular barrier renewal, bio-identical peptide collagen infusion, and 72-hour deep hydration. Experience Fenzo luxury clinical facial creams." />
-  
+
   <!-- Open Graph -->
   <meta property="og:title" content="FENZO | Haute Bio-Active Facial Cream" />
   <meta property="og:description" content="Clinical-grade facial creams engineered for deep cellular hydration, barrier restoration, and youthful radiance." />
-  <meta property="og:image" content="images/hero-cream.jpg" />
+  <meta property="og:image" content="images/hero-cream.png" />
   <meta property="og:type" content="website" />
-  
+
   <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="images/hero-cream.jpg" />
-  
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="images/hero-cream.png" />
+
+  <!-- Google Fonts: Anton (Condensed Editorial Display) & DM Sans (Clean Clinical UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
   <link rel="stylesheet" href="fenzo.css" />
 </head>
 <body>
 
-  <!-- ==================== 1. FLOATING LIQUID GLASS NAVBAR ==================== -->
-  <div class="fenzo-floating-nav-wrap">
-    <header class="fenzo-floating-nav">
-      
-      <!-- Brand Logo with Red Dot -->
-      <a href="#hero" class="fenzo-logo-link" title="FENZO Skincare">
-        <span>FENZO</span>
-        <span class="fenzo-logo-dot"></span>
-      </a>
+  <!-- ==================== 1. HERO + INTEGRATED EDITORIAL NAV ==================== -->
+  <section id="hero" class="hero-canvas" data-hero-theme="hydra-luxe">
+    <div class="hero-bg-layer hero-bg-layer--ruby" aria-hidden="true"></div>
+    <div class="hero-bg-layer hero-bg-layer--champagne" aria-hidden="true"></div>
+    <div class="hero-bg-layer hero-bg-layer--nocturnal" aria-hidden="true"></div>
 
-      <!-- Desktop Nav Links -->
-      <nav class="fenzo-nav-links">
-        <a href="#products" class="fenzo-nav-link">The Creams</a>
-        <a href="#stats" class="fenzo-nav-link">Foundations</a>
-        <a href="#science" class="fenzo-nav-link">Clinical Science</a>
-        <a href="#manifesto" class="fenzo-nav-link">Manifesto</a>
-        <a href="#reviews" class="fenzo-nav-link">Results</a>
-        <a href="#faq" class="fenzo-nav-link">FAQ</a>
-      </nav>
+    <!-- Top Integrated Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <button id="fenzo-mobile-toggle" class="icon-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="fenzo-mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <nav class="header-nav header-nav--left" aria-label="Primary Left">
+            <a href="#products" class="header-link">The Creams</a>
+            <a href="#stats" class="header-link">Foundations</a>
+          </nav>
+        </div>
 
-      <!-- Nav Actions (Bag + Mobile Toggle) -->
-      <div style="display: flex; align-items: center; gap: 0.45rem;">
-        <button class="fenzo-cart-badge-btn" data-open-cart="true" aria-label="Open Shopping Bag">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span>Bag</span>
-          <span class="fenzo-cart-badge-count" data-cart-count="true">1</span>
-        </button>
+        <a href="#hero" class="brand-wordmark" aria-label="FENZO Home">FENZO</a>
 
-        <!-- Mobile Menu Toggle Button -->
-        <button id="fenzo-mobile-toggle" class="fenzo-mobile-toggle-btn" aria-label="Toggle Navigation Menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+        <div class="header-right">
+          <nav class="header-nav header-nav--right" aria-label="Primary Right">
+            <a href="#science" class="header-link">Science</a>
+            <a href="#reviews" class="header-link">Reviews</a>
+          </nav>
+          <button type="button" class="bag-trigger-btn" data-open-cart="true" aria-label="Open Shopping Bag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="bag-count" data-cart-count="true">1</span>
+          </button>
+        </div>
       </div>
-
     </header>
-  </div>
 
-  <!-- Floating Liquid Glass Mobile Menu Dropdown -->
-  <div id="fenzo-mobile-menu" class="fenzo-mobile-menu" aria-label="Mobile Navigation">
-    <a href="#products" class="mobile-nav-link"><span>The Creams</span><span>→</span></a>
-    <a href="#stats" class="mobile-nav-link"><span>Foundations</span><span>→</span></a>
-    <a href="#science" class="mobile-nav-link"><span>Clinical Science</span><span>→</span></a>
-    <a href="#manifesto" class="mobile-nav-link"><span>Manifesto</span><span>→</span></a>
-    <a href="#reviews" class="mobile-nav-link"><span>Results</span><span>→</span></a>
-    <a href="#faq" class="mobile-nav-link"><span>FAQ</span><span>→</span></a>
-  </div>
-
-  <!-- ==================== 2. HERO SECTION ==================== -->
-  <section id="hero" class="fenzo-hero-section">
-    
-    <!-- Pill Badge with Glowing Red Pulse -->
-    <div class="hero-pill-badge fenzo-reveal">
-      <span class="red-dot"></span>
-      <span>100% Bio-Active • Dermatologist Tested • 72H Barrier Lock</span>
+    <!-- Mobile Navigation Drawer -->
+    <div id="fenzo-mobile-menu" class="mobile-menu-panel" aria-label="Mobile Navigation" hidden>
+      <a href="#products" class="mobile-menu-link">The Creams</a>
+      <a href="#stats" class="mobile-menu-link">Bio-Active Purity</a>
+      <a href="#science" class="mobile-menu-link">Clinical Science</a>
+      <a href="#reviews" class="mobile-menu-link">Clinical Proof</a>
+      <a href="#faq" class="mobile-menu-link">FAQ</a>
+      <a href="#newsletter" class="mobile-menu-link">VIP Circle</a>
     </div>
 
-    <!-- Hero Title -->
-    <div class="hero-title-wrap">
-      <h1 class="hero-title-line">CELLULAR REPAIR.</h1>
-      <h1 class="hero-title-line red-accent">PURE HYDRATION.</h1>
-    </div>
+    <!-- Hero Center Stage -->
+    <div class="hero-stage">
 
-    <!-- Subtitle -->
-    <p class="hero-subtitle-text fenzo-reveal">
-      Clinical-grade facial creams engineered with multi-molecular hyaluronic acid, bio-identical peptides, and essential ceramides for velvety, ageless, and deeply nourished skin.
-    </p>
+      <!-- Unified Centerpiece: White Disc -> Giant Split Title -> Floating Cutout Jar -->
+      <div class="hero-centerpiece">
+        <div class="hero-halo-disc" aria-hidden="true">
+          <span class="halo-outline-num" id="hero-halo-num">72H</span>
+        </div>
 
-    <!-- Hero Cream Showcase (GSAP Scroll-Triggered Parallax) -->
-    <div class="hero-cream-showcase">
-      <div class="hero-cream-halo"></div>
-      <div class="hero-cream-img-frame">
-        <img 
-          src="images/hero-cream.jpg" 
-          alt="FENZO Luxury Bio-Active Facial Cream Jar" 
-          class="hero-cream-img"
-          loading="eager"
-        />
-      </div>
-    </div>
+        <h1 class="hero-giant-title" aria-label="FENZO Bio-Active Facial Cream">
+          <span class="title-half title-half--left" id="hero-word-left">FEN</span>
+          <span class="title-spacer" aria-hidden="true"></span>
+          <span class="title-half title-half--right" id="hero-word-right">ZO</span>
+        </h1>
 
-    <!-- CTA Buttons with Red Wow Accent -->
-    <div class="hero-cta-group fenzo-reveal">
-      <a href="#products" class="btn-fenzo-primary">
-        <span>Explore Collection</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-      </a>
-      <a href="#science" class="btn-fenzo-secondary">Clinical Science</a>
-    </div>
-
-    <!-- Scroll Down Cue -->
-    <a href="#products" class="hero-scroll-cue fenzo-reveal" aria-label="Scroll to explore collection">
-      <span>Scroll to explore</span>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
-    </a>
-
-  </section>
-
-  <!-- ==================== 3. INFINITE MARQUEE TICKER ==================== -->
-  <div class="fenzo-marquee-wrap">
-    <div class="fenzo-marquee-track">
-      <div class="fenzo-marquee-item"><span class="star">✦</span> 72H EPIDERMAL MOISTURE RESERVOIR</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> BIO-IDENTICAL PEPTIDE COMPLEX</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> 5-CERAMIDE LIPID ARCHITECTURE</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> DERMATOLOGIST FORMULATED</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> 100% CLEAN & CRUELTY-FREE</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> VELVET-DEW GLASS SKIN FINISH</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> NON-COMEDOGENIC ZERO FILLERS</div>
-      <!-- Duplicate track for seamless infinite loop -->
-      <div class="fenzo-marquee-item"><span class="star">✦</span> 72H EPIDERMAL MOISTURE RESERVOIR</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> BIO-IDENTICAL PEPTIDE COMPLEX</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> 5-CERAMIDE LIPID ARCHITECTURE</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> DERMATOLOGIST FORMULATED</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> 100% CLEAN & CRUELTY-FREE</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> VELVET-DEW GLASS SKIN FINISH</div>
-      <div class="fenzo-marquee-item"><span class="star">✦</span> NON-COMEDOGENIC ZERO FILLERS</div>
-    </div>
-  </div>
-
-  <!-- ==================== 4. FOUNDATIONS / 3 CORE PRINCIPLES ==================== -->
-  <section id="stats" class="fenzo-stats-section">
-    <div class="fenzo-stats-grid">
-      
-      <div class="fenzo-stat-card fenzo-reveal">
-        <div class="fenzo-stat-num">01 / BARRIER RETENTION</div>
-        <h3 class="fenzo-stat-title">72-Hour Depth</h3>
-        <p class="fenzo-stat-desc">
-          Engineered with five molecular weights of hyaluronic acid to build an unbroken moisture reservoir across every layer of the epidermis.
-        </p>
+        <div class="hero-jar-layer" id="hero-jar-layer">
+          <img
+            id="hero-jar-img"
+            src="images/hero-cream.png"
+            alt="FENZO Hydra-Luxe Bio-Active Facial Cream Jar"
+            class="hero-jar-img is-cutout"
+            loading="eager"
+          />
+        </div>
       </div>
 
-      <div class="fenzo-stat-card fenzo-reveal">
-        <div class="fenzo-stat-num">02 / LIPID RECONSTRUCTION</div>
-        <h3 class="fenzo-stat-title">5 Bio-Ceramides</h3>
-        <p class="fenzo-stat-desc">
-          Bio-identical NP, AP, and EOP ceramides seamlessly interlock into damaged lipid bilayers to halt transepidermal water loss.
-        </p>
-      </div>
-
-      <div class="fenzo-stat-card fenzo-reveal">
-        <div class="fenzo-stat-num">03 / CLINICAL PURITY</div>
-        <h3 class="fenzo-stat-title">0% Irritants</h3>
-        <p class="fenzo-stat-desc">
-          Hypoallergenic and fragrance-free. Strictly free of silicones, parabens, sulfates, and pore-clogging heavy mineral waxes.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== 5. PRODUCT CAROUSEL & SLIDER ==================== -->
-  <section id="products" class="fenzo-products-section">
-    
-    <div class="fenzo-section-header fenzo-reveal">
-      <span class="fenzo-eyebrow">The Facial Cream Collection</span>
-      <h2 class="fenzo-heading">Targeted Formulas for Every Skin Need</h2>
-      <p class="fenzo-subheading">
-        Every Fenzo formulation is concentrated with pure active botanicals and bio-engineered actives to restore your skin's natural lipid barrier.
-      </p>
-    </div>
-
-    <!-- Product Switcher Tabs -->
-    <div class="fenzo-product-tabs fenzo-reveal">
-      <button class="fenzo-tab-btn is-active" data-product-tab="hydra-luxe">Hydra-Luxe Cream</button>
-      <button class="fenzo-tab-btn" data-product-tab="peptide-radiance">Peptide Radiance</button>
-      <button class="fenzo-tab-btn" data-product-tab="botanical-night">Botanical Night</button>
-      <button class="fenzo-tab-btn" data-product-tab="radiance-trio">The Radiance Trio</button>
-    </div>
-
-    <!-- Active Product Card Showcase -->
-    <div class="fenzo-product-card-wrap fenzo-reveal">
-      
-      <!-- Product Image Column -->
-      <div class="fenzo-product-img-box">
-        <span class="fenzo-product-badge" id="fenzo-product-badge">Best For Dehydrated Skin</span>
-        <img 
-          id="fenzo-featured-img" 
-          src="images/cream-hydra.jpg" 
-          alt="FENZO Hydra-Luxe Facial Cream with packaging box"
-          loading="lazy"
-        />
-      </div>
-
-      <!-- Product Info Column -->
-      <div class="fenzo-product-details">
-        <span class="fenzo-product-cat" id="fenzo-product-category">Deep Barrier Defense</span>
-        <h3 class="fenzo-product-name" id="fenzo-product-title">Hydra-Luxe Recovery Cream</h3>
-
-        <!-- Price & Star Rating -->
-        <div class="fenzo-product-price-row">
-          <span class="fenzo-product-price" id="fenzo-product-price">$54.00</span>
-          <div class="fenzo-stars">
-            ★★★★★
-            <span class="count">(1,248 reviews)</span>
+      <!-- Bottom Split Columns & Centered CTA -->
+      <div class="hero-bottom-grid">
+        <div class="hero-col-left">
+          <p class="hero-note" id="hero-left-note">
+            Five hyaluronic weights and bio-identical ceramides lock moisture for 72 hours.
+          </p>
+          <div class="hero-pager" role="group" aria-label="Featured Hero Formula Switcher">
+            <button type="button" class="pager-arrow" id="hero-prev-btn" aria-label="Previous formula">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <span class="pager-index" id="hero-slide-index">01</span>
+            <button type="button" class="pager-arrow" id="hero-next-btn" aria-label="Next formula">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
           </div>
         </div>
 
-        <!-- Description -->
-        <p class="fenzo-product-description" id="fenzo-product-desc">
-          A transformative, velvety daily moisture cream powered by 5 bio-identical ceramides, multi-depth hyaluronic acid, and botanical squalane. Restores the lipid moisture barrier and plumps fine lines without any greasy residue.
+        <div class="hero-col-center">
+          <button type="button" class="btn-hero-buy" id="hero-buy-btn">
+            Buy Now
+          </button>
+          <span class="hero-active-meta" id="hero-active-meta">Hydra-Luxe Cream ($54.00)</span>
+        </div>
+
+        <div class="hero-col-right">
+          <p class="hero-note hero-note--right" id="hero-right-note">
+            Velvet-dew absorption in seconds, fragrance-free with zero synthetic fillers.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Angled Dark Peak Behind Crisscross Ribbons -->
+    <div class="hero-bottom-wedge" aria-hidden="true"></div>
+  </section>
+
+  <!-- ==================== 2. CRISSCROSS DIAGONAL MARQUEE RIBBONS ==================== -->
+  <div class="x-marquee-band" aria-hidden="true">
+    <div class="x-ribbon x-ribbon--back">
+      <div class="x-ribbon-track x-ribbon-track--left">
+        <span>5 Bio-Ceramides</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>72H Moisture Reservoir</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>Multi-Molecular Hyaluronic</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>Copper Tripeptides</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>5 Bio-Ceramides</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>72H Moisture Reservoir</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>Multi-Molecular Hyaluronic</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>Copper Tripeptides</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+      </div>
+    </div>
+
+    <div class="x-ribbon x-ribbon--front">
+      <div class="x-ribbon-track x-ribbon-track--right">
+        <span>Cold-Pressed Squalane</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>Phyto-Retinol Bakuchiol</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>Dermatologist Tested</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>Velvet-Dew Finish</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>Cold-Pressed Squalane</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>Phyto-Retinol Bakuchiol</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>Dermatologist Tested</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <span>Velvet-Dew Finish</span>
+        <svg class="x-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. DARK EDITORIAL MANIFESTO & SCIENCE ==================== -->
+  <section id="stats" class="dark-editorial-section">
+    <div class="container">
+
+      <!-- Manifesto Headline Block -->
+      <div class="manifesto-head-wrap fenzo-reveal">
+        <p class="manifesto-kicker">
+          Formulated at clinical thresholds with zero silicones, parabens, or empty promises.
         </p>
+        <h2 class="manifesto-display">
+          FENZO BRINGS CLINICAL BARRIER<br />
+          RENEWAL TO EVERY COMPLEXION,<br />
+          <svg class="inline-star" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+          MORNING &amp; NIGHT.
+          <svg class="inline-star" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        </h2>
+      </div>
 
-        <!-- Key Benefits -->
-        <ul class="fenzo-benefits-list">
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Instant 72-Hour Epidermal Hydration Lock</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Reinforces Compromised & Sensitive Skin Barrier</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Dermatologist Tested • Non-Comedogenic • Fragrance Free</span>
-          </li>
-        </ul>
+      <!-- Feature Block 1: Bio-Active Purity (Left Arch Image, Right Text) -->
+      <div class="editorial-row editorial-row--first">
+        <div class="outline-watermark" aria-hidden="true">Bio-Active</div>
 
-        <!-- Quantity & Add to Bag -->
-        <div class="fenzo-actions-row">
-          <div class="fenzo-qty-picker">
-            <button class="fenzo-qty-btn" id="fenzo-qty-minus" aria-label="Decrease quantity">−</button>
-            <span class="fenzo-qty-num" id="fenzo-product-qty">1</span>
-            <button class="fenzo-qty-btn" id="fenzo-qty-plus" aria-label="Increase quantity">+</button>
+        <div class="editorial-visual-col fenzo-reveal">
+          <div class="arch-showcase arch-showcase--amber">
+            <img
+              src="images/skincare-model.jpg"
+              alt="Woman with luminous glass skin holding FENZO cream jar"
+              class="arch-photo"
+              loading="lazy"
+            />
           </div>
-          
-          <button class="btn-add-bag" id="fenzo-add-to-bag">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-            <span>Add to Bag</span>
+        </div>
+
+        <div class="editorial-copy-col fenzo-reveal">
+          <h3 class="editorial-title">Bio-Active Purity</h3>
+          <p class="editorial-body">
+            Bio-identical NP, AP, and EOP ceramides interlock into compromised lipid bilayers to halt transepidermal water loss. Five molecular weights of hyaluronic acid bind water across every epidermal layer without heaviness.
+          </p>
+          <div class="clinical-spec-row">
+            <div class="spec-item">
+              <strong class="spec-val">72H</strong>
+              <span class="spec-label">Hydration lock</span>
+            </div>
+            <div class="spec-item">
+              <strong class="spec-val">5×</strong>
+              <span class="spec-label">Bio-ceramides</span>
+            </div>
+            <div class="spec-item">
+              <strong class="spec-val">0%</strong>
+              <span class="spec-label">Irritants &amp; fillers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Block 2: Clinical Craft (Left Text, Right Arch Image) -->
+      <div id="science" class="editorial-row editorial-row--second">
+        <div class="outline-watermark outline-watermark--right" aria-hidden="true">Velvet Dew</div>
+
+        <div class="editorial-copy-col fenzo-reveal">
+          <h3 class="editorial-title">The Velvet-Dew Ritual</h3>
+          <p class="editorial-body">
+            Copper peptides support dermal firmness while cold-pressed squalane and bakuchiol renew skin overnight without redness. In a 28-day trial on 120 subjects, 99% reported immediate soothing and 94% saw smoother texture.
+          </p>
+          <a href="#products" class="editorial-text-link">Explore the formulas</a>
+        </div>
+
+        <div class="editorial-visual-col fenzo-reveal">
+          <div class="arch-showcase arch-showcase--teal">
+            <img
+              src="images/cream-texture.jpg"
+              alt="FENZO velvety cream texture swirl on cosmetic spatula"
+              class="arch-photo"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Star Geometric Divider -->
+      <div class="five-star-divider" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/></svg>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 4. FEATURED PRODUCTS GRID ==================== -->
+  <section id="products" class="products-section">
+    <div class="container">
+
+      <div class="products-head-wrap fenzo-reveal">
+        <div class="outline-watermark outline-watermark--light" aria-hidden="true">Products</div>
+        <h2 class="section-heading-dark">Featured Formulas</h2>
+        <p class="section-sub-dark">
+          Clinical facial creams in recyclable frosted glass for 24-hour barrier strength.
+        </p>
+      </div>
+
+      <div class="products-four-grid">
+
+        <!-- Card 1: Hydra-Luxe -->
+        <article class="product-card fenzo-reveal" data-product-key="hydra-luxe">
+          <div class="product-arch-stage product-arch--ruby">
+            <div class="product-studio-well">
+              <img src="images/cream-hydra.jpg" alt="FENZO Hydra-Luxe Recovery Cream 50ml" loading="lazy" />
+            </div>
+          </div>
+          <div class="product-card-body">
+            <h3 class="product-card-title">Hydra-Luxe Cream</h3>
+            <p class="product-card-sub">Deep Barrier Defense (50ml)</p>
+            <div class="product-card-footer">
+              <span class="product-card-price">$54.00</span>
+              <div class="product-card-actions">
+                <button type="button" class="btn-card-details" data-inspect-product="hydra-luxe">Formula</button>
+                <button type="button" class="btn-card-add" data-quick-add="hydra-luxe">Add to Bag</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Peptide Radiance -->
+        <article class="product-card fenzo-reveal" data-product-key="peptide-radiance">
+          <div class="product-arch-stage product-arch--champagne">
+            <div class="product-studio-well">
+              <img src="images/cream-peptide.jpg" alt="FENZO Peptide Radiance Cream 50ml" loading="lazy" />
+            </div>
+          </div>
+          <div class="product-card-body">
+            <h3 class="product-card-title">Peptide Radiance</h3>
+            <p class="product-card-sub">Collagen &amp; Firming (50ml)</p>
+            <div class="product-card-footer">
+              <span class="product-card-price">$58.00</span>
+              <div class="product-card-actions">
+                <button type="button" class="btn-card-details" data-inspect-product="peptide-radiance">Formula</button>
+                <button type="button" class="btn-card-add" data-quick-add="peptide-radiance">Add to Bag</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Botanical Night -->
+        <article class="product-card fenzo-reveal" data-product-key="botanical-night">
+          <div class="product-arch-stage product-arch--obsidian">
+            <div class="product-studio-well">
+              <img src="images/cream-botanical.jpg" alt="FENZO Botanical Night Infusion Cream 50ml" loading="lazy" />
+            </div>
+          </div>
+          <div class="product-card-body">
+            <h3 class="product-card-title">Botanical Night</h3>
+            <p class="product-card-sub">Overnight Phyto-Repair (50ml)</p>
+            <div class="product-card-footer">
+              <span class="product-card-price">$62.00</span>
+              <div class="product-card-actions">
+                <button type="button" class="btn-card-details" data-inspect-product="botanical-night">Formula</button>
+                <button type="button" class="btn-card-add" data-quick-add="botanical-night">Add to Bag</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Discovery Trio -->
+        <article class="product-card fenzo-reveal" data-product-key="radiance-trio">
+          <div class="product-arch-stage product-arch--amber">
+            <div class="product-studio-well">
+              <img src="images/cream-trio.jpg" alt="The Fenzo Discovery Trio 3 x 50ml" loading="lazy" />
+            </div>
+          </div>
+          <div class="product-card-body">
+            <h3 class="product-card-title">The Discovery Trio</h3>
+            <p class="product-card-sub">Complete 24H Set (3 × 50ml)</p>
+            <div class="product-card-footer">
+              <span class="product-card-price">$148.00</span>
+              <div class="product-card-actions">
+                <button type="button" class="btn-card-details" data-inspect-product="radiance-trio">Formula</button>
+                <button type="button" class="btn-card-add" data-quick-add="radiance-trio">Add to Bag</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 5. TESTIMONIAL GRADIENT SHOWCASE ==================== -->
+  <section id="reviews" class="testimonial-section">
+    <div class="container">
+      <div class="testimonial-gradient-card fenzo-reveal">
+        <div class="outline-watermark outline-watermark--rose" aria-hidden="true">Testimonial</div>
+
+        <h2 class="testimonial-heading">Clinical Proof</h2>
+
+        <div class="testimonial-stage" aria-live="polite">
+          <div class="reviewer-seal" id="review-avatar" aria-hidden="true">EV</div>
+          <h3 class="reviewer-name" id="review-name">Dr. Elena Vance, MD</h3>
+          <p class="reviewer-role" id="review-role">Board-Certified Dermatologist, NYC</p>
+          <blockquote class="testimonial-quote" id="review-quote">
+            “The barrier repair capability of Hydra-Luxe is extraordinary. I recommend it to patients recovering from chemical peels, retinol sensitivity, or chronic dehydration. It calms redness within minutes.”
+          </blockquote>
+        </div>
+
+        <div class="testimonial-controls">
+          <button type="button" class="review-nav-btn" id="review-prev" aria-label="Previous review">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="review-dots" role="tablist" aria-label="Select testimonial">
+            <button type="button" class="review-dot is-active" data-review-idx="0" aria-label="Review 1"></button>
+            <button type="button" class="review-dot" data-review-idx="1" aria-label="Review 2"></button>
+            <button type="button" class="review-dot" data-review-idx="2" aria-label="Review 3"></button>
+          </div>
+          <button type="button" class="review-nav-btn" id="review-next" aria-label="Next review">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         </div>
 
       </div>
-
-    </div>
-
-  </section>
-
-  <!-- ==================== 6. CLINICAL SCIENCE & INGREDIENTS ==================== -->
-  <section id="science" class="fenzo-science-section">
-    
-    <div class="fenzo-section-header fenzo-reveal">
-      <span class="fenzo-eyebrow">Pure Bio-Active Formulation</span>
-      <h2 class="fenzo-heading">Clinical Potency. Cellular Nutrition.</h2>
-      <p class="fenzo-subheading">
-        Formulated at clinical thresholds with zero fillers, silicones, synthetic dyes, or harsh preservatives. Pure cellular nourishment for visible skin longevity.
-      </p>
-    </div>
-
-    <!-- 4 Active Ingredients Grid -->
-    <div class="fenzo-science-grid">
-      
-      <div class="fenzo-ingredient-card fenzo-reveal">
-        <div class="ingredient-num">01 / MOISTURE RESERVOIR</div>
-        <h4 class="ingredient-title">Multi-Molecular Hyaluronic Acid</h4>
-        <p class="ingredient-desc">
-          Five molecular weights penetrate from the surface stratum corneum down to deep dermal layers, creating a continuous 72-hour internal moisture reservoir.
-        </p>
-      </div>
-
-      <div class="fenzo-ingredient-card fenzo-reveal">
-        <div class="ingredient-num">02 / COLLAGEN SYNTHESIS</div>
-        <h4 class="ingredient-title">Bio-Identical Copper Peptides</h4>
-        <p class="ingredient-desc">
-          Signals natural fibroblast activity to promote collagen and elastin production, visibly improving dermal density, contour firmness, and bounce.
-        </p>
-      </div>
-
-      <div class="fenzo-ingredient-card fenzo-reveal">
-        <div class="ingredient-num">03 / BARRIER ARCHITECTURE</div>
-        <h4 class="ingredient-title">Ceramide Complex (NP, AP, EOP)</h4>
-        <p class="ingredient-desc">
-          Mimics the intercellular lipid matrix of healthy skin, sealing moisture fissures, stopping transepidermal water loss, and defending against pollutants.
-        </p>
-      </div>
-
-      <div class="fenzo-ingredient-card fenzo-reveal">
-        <div class="ingredient-num">04 / PHYTO-RENEWAL</div>
-        <h4 class="ingredient-title">Cold-Pressed Squalane & Bakuchiol</h4>
-        <p class="ingredient-desc">
-          Plant-derived lipid nutrition paired with gentle botanical retinol alternative. Accelerates cell turnover overnight with zero irritation or redness.
-        </p>
-      </div>
-
-    </div>
-
-    <!-- Texture & Model Split Feature -->
-    <div class="fenzo-clinical-split fenzo-reveal">
-      
-      <div class="fenzo-split-card">
-        <img 
-          src="images/cream-texture.jpg" 
-          alt="FENZO luxurious velvety cream texture swatch" 
-          class="fenzo-split-img"
-          loading="lazy"
-        />
-        <div class="fenzo-split-content">
-          <h4 class="fenzo-split-title">The Velvet-Dew Formula</h4>
-          <p class="fenzo-split-text">
-            Rich, cushioning hydration that melts effortlessly upon contact with skin temperature. Absorbs in seconds leaving an ungreasy, velvety matte glow that primes perfectly under makeup or bare skin.
-          </p>
-        </div>
-      </div>
-
-      <div class="fenzo-split-card">
-        <img 
-          src="images/skincare-model.jpg" 
-          alt="Woman with radiant dewy glass skin holding FENZO cream jar" 
-          class="fenzo-split-img"
-          loading="lazy"
-        />
-        <div class="fenzo-split-content">
-          <h4 class="fenzo-split-title">Clinically Proven Results</h4>
-          <p class="fenzo-split-text">
-            In an independent 28-day clinical trial on 120 subjects: 99% experienced immediate barrier soothing, 96% measured improved skin firmness, and 94% reported smoother skin texture.
-          </p>
-        </div>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ==================== 7. THE BOLD MANIFESTO STATEMENT ==================== -->
-  <section id="manifesto" class="fenzo-manifesto-section">
-    <div class="manifesto-bg-glow"></div>
-    <div class="manifesto-inner">
-      <span class="manifesto-eyebrow fenzo-reveal">THE FENZO CREED</span>
-      <h2 class="manifesto-headline">
-        PURE POTENCY.<br />
-        <span class="red-word">CELLULAR PRECISION.</span><br />
-        UNCOMPROMISING.
-      </h2>
-      <p class="manifesto-p fenzo-reveal">
-        We reject synthetic fillers, cosmetic compromises, and empty marketing promises. Every Fenzo facial cream is formulated at active clinical concentrations to fundamentally renew your skin barrier from within.
-      </p>
     </div>
   </section>
 
-  <!-- ==================== 8. THE SHOWSTOPPING RED SECTION ==================== -->
-  <section id="reviews" class="fenzo-red-section">
-    <div class="red-section-decor-glow"></div>
-    <div class="red-section-inner">
-      
-      <div class="red-section-header fenzo-reveal">
-        <span class="red-section-eyebrow">Verified Clinical Proof</span>
-        <h2 class="red-section-title">Dermatologist Endorsed. Real Transformation.</h2>
-        <p class="red-section-subtitle">
-          Read genuine experiences from board-certified dermatologists, aesthetic editors, and verified customers.
+  <!-- ==================== 6. FREQUENTLY ASKED QUESTIONS ==================== -->
+  <section id="faq" class="faq-section">
+    <div class="container faq-container">
+      <div class="faq-header fenzo-reveal">
+        <h2 class="section-heading-dark">Frequently Asked Questions</h2>
+        <p class="section-sub-dark">
+          Clinical compatibility, application order, and recyclable packaging details.
         </p>
       </div>
 
-      <!-- Liquid Glass Reviews Grid -->
-      <div class="fenzo-glass-reviews-grid">
-        
-        <div class="fenzo-glass-card">
-          <div>
-            <div class="glass-stars">★★★★★</div>
-            <p class="glass-quote">
-              "The barrier repair capability of Hydra-Luxe is extraordinary. I recommend it to patients recovering from chemical peels, retinol sensitivity, or chronic dehydration. It calms redness within minutes."
+      <div class="faq-list fenzo-reveal">
+        <div class="fenzo-faq-item">
+          <button type="button" class="fenzo-faq-q" aria-expanded="false">
+            <span>Sensitive and acne-prone skin compatibility</span>
+            <span class="faq-icon-cross" aria-hidden="true"></span>
+          </button>
+          <div class="fenzo-faq-a">
+            <p>
+              All Fenzo creams are non-comedogenic, hypoallergenic, dermatologist-tested, and formulated without mineral oils, synthetic fragrances, parabens, or drying alcohols. Safe for reactive and blemish-prone skin.
             </p>
           </div>
-          <div class="glass-reviewer-meta">
-            <div class="glass-avatar">EV</div>
-            <div class="glass-reviewer-info">
-              <h5>Dr. Elena Vance, MD</h5>
-              <p>Board-Certified Dermatologist, NYC</p>
-            </div>
-          </div>
         </div>
 
-        <div class="fenzo-glass-card">
-          <div>
-            <div class="glass-stars">★★★★★</div>
-            <p class="glass-quote">
-              "The Cellular Peptide Radiance Cream is my holy grail daytime moisturizer. It gives that enviable lit-from-within glass skin finish without feeling heavy. Fine lines around my eyes softened dramatically."
+        <div class="fenzo-faq-item">
+          <button type="button" class="fenzo-faq-q" aria-expanded="false">
+            <span>Morning and evening application order</span>
+            <span class="faq-icon-cross" aria-hidden="true"></span>
+          </button>
+          <div class="fenzo-faq-a">
+            <p>
+              Warm a pea-sized amount between clean fingertips and press upwards across face and neck. Use Hydra-Luxe or Peptide Radiance in the morning after serum, and Botanical Night Infusion before sleep.
             </p>
           </div>
-          <div class="glass-reviewer-meta">
-            <div class="glass-avatar">ST</div>
-            <div class="glass-reviewer-info">
-              <h5>Sophia Thorne</h5>
-              <p>Senior Beauty & Wellness Director</p>
-            </div>
-          </div>
         </div>
 
-        <div class="fenzo-glass-card">
-          <div>
-            <div class="glass-stars">★★★★★</div>
-            <p class="glass-quote">
-              "Finally a restorative night cream that does not trigger breakouts. The Botanical Night Infusion resets tired, stressed skin overnight. I wake up with calm, plump, deeply nourished skin."
+        <div class="fenzo-faq-item">
+          <button type="button" class="fenzo-faq-q" aria-expanded="false">
+            <span>Timeline for visible clinical results</span>
+            <span class="faq-icon-cross" aria-hidden="true"></span>
+          </button>
+          <div class="fenzo-faq-a">
+            <p>
+              Surface hydration and plumping appear within 15 minutes of first application. Measurable barrier reinforcement, increased elasticity, and softened fine lines emerge within 14 to 28 days of daily use.
             </p>
           </div>
-          <div class="glass-reviewer-meta">
-            <div class="glass-avatar">MR</div>
-            <div class="glass-reviewer-info">
-              <h5>Marcus Reed</h5>
-              <p>Clinical Aesthetic Practitioner</p>
-            </div>
+        </div>
+
+        <div class="fenzo-faq-item">
+          <button type="button" class="fenzo-faq-q" aria-expanded="false">
+            <span>Cruelty-free, vegan, and recyclable glass</span>
+            <span class="faq-icon-cross" aria-hidden="true"></span>
+          </button>
+          <div class="fenzo-faq-a">
+            <p>
+              Fenzo is Leaping Bunny certified cruelty-free and certified vegan. Jars are crafted from recyclable frosted glass, paired with sustainably sourced FSC-certified paper cartons.
+            </p>
           </div>
         </div>
 
+        <div class="fenzo-faq-item">
+          <button type="button" class="fenzo-faq-q" aria-expanded="false">
+            <span>Replenishment subscription cadence</span>
+            <span class="faq-icon-cross" aria-hidden="true"></span>
+          </button>
+          <div class="fenzo-faq-a">
+            <p>
+              Subscribers save 15% on every shipment with complimentary express delivery every 30, 45, or 60 days. Pause, skip, or cancel anytime in one click.
+            </p>
+          </div>
+        </div>
       </div>
-
     </div>
   </section>
 
-  <!-- ==================== 9. FAQ ACCORDION ==================== -->
-  <section id="faq" class="fenzo-faq-section">
-    
-    <div class="fenzo-section-header fenzo-reveal">
-      <span class="fenzo-eyebrow">Clear Answers</span>
-      <h2 class="fenzo-heading">Frequently Asked Questions</h2>
-      <p class="fenzo-subheading">
-        Everything you need to know about our facial cream formulas, clean ingredients, and application ritual.
-      </p>
-    </div>
+  <!-- ==================== 7. DARK NEWSLETTER BLOCK & EDITORIAL FOOTER ==================== -->
+  <section id="newsletter" class="newsletter-band">
+    <div class="container newsletter-container">
+      <div class="outline-watermark outline-watermark--newsletter" aria-hidden="true">Newsletter</div>
 
-    <div class="fenzo-faq-container fenzo-reveal">
-      
-      <div class="fenzo-faq-item">
-        <button class="fenzo-faq-q">
-          <span>Is Fenzo Facial Cream suitable for sensitive, acne-prone skin?</span>
-          <div class="faq-icon-cross"></div>
-        </button>
-        <div class="fenzo-faq-a">
-          <p>
-            Yes, absolutely. All Fenzo creams are non-comedogenic, hypoallergenic, dermatologist-tested, and formulated without pore-clogging mineral oils, synthetic fragrances, parabens, or drying alcohols. They are safe for reactive, eczema-prone, and blemish-prone skin.
-          </p>
-        </div>
-      </div>
-
-      <div class="fenzo-faq-item">
-        <button class="fenzo-faq-q">
-          <span>How and when should I apply Fenzo creams in my skincare routine?</span>
-          <div class="faq-icon-cross"></div>
-        </button>
-        <div class="fenzo-faq-a">
-          <p>
-            Warm a pea-sized amount between clean fingertips and gently press and smooth upwards across your cleansed face, neck, and décolletage. Use <strong>Hydra-Luxe</strong> or <strong>Peptide Radiance</strong> in the morning after serum, and <strong>Botanical Night Infusion</strong> as the final restorative step before sleep.
-          </p>
-        </div>
-      </div>
-
-      <div class="fenzo-faq-item">
-        <button class="fenzo-faq-q">
-          <span>How quickly can I expect to see visible clinical results?</span>
-          <div class="faq-icon-cross"></div>
-        </button>
-        <div class="fenzo-faq-a">
-          <p>
-            Instant hydration, plumping, and surface smoothness appear within 15 minutes of first application. Clinically measurable skin barrier reinforcement, increased elasticity, and diminished fine lines typically emerge between 14 and 28 days of regular daily use.
-          </p>
-        </div>
-      </div>
-
-      <div class="fenzo-faq-item">
-        <button class="fenzo-faq-q">
-          <span>Are Fenzo facial creams cruelty-free, vegan, and clean?</span>
-          <div class="faq-icon-cross"></div>
-        </button>
-        <div class="fenzo-faq-a">
-          <p>
-            Yes. We are 100% Leaping Bunny certified cruelty-free and certified vegan. Our luxurious heavy jars are crafted from recyclable frosted glass, and our paper packaging uses sustainably sourced FSC-certified materials.
-          </p>
-        </div>
-      </div>
-
-      <div class="fenzo-faq-item">
-        <button class="fenzo-faq-q">
-          <span>How does the Fenzo replenishment subscription service work?</span>
-          <div class="faq-icon-cross"></div>
-        </button>
-        <div class="fenzo-faq-a">
-          <p>
-            Subscribing saves you 15% on every shipment and includes complimentary express delivery. You can choose to receive your favorite cream every 30, 45, or 60 days. You can pause, skip, or cancel anytime with one click directly in your account.
-          </p>
-        </div>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ==================== 10. NEWSLETTER VIP BANNER ==================== -->
-  <section id="newsletter" class="fenzo-newsletter-section">
-    <div class="fenzo-newsletter-inner fenzo-reveal">
-      <span class="fenzo-eyebrow">The Fenzo Circle</span>
-      <h2 class="fenzo-heading" style="font-size: clamp(1.75rem, 2.6vw, 2.25rem);">Unlock 15% Off Your First Ritual Order</h2>
-      <p class="fenzo-subheading">
-        Subscribe to receive dermatological skincare guides, clinical trial reports, and priority access to limited batch releases.
-      </p>
-      
-      <form class="fenzo-newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for joining the Fenzo Inner Circle. Your 15% welcome code is FENZO15');">
-        <input 
-          type="email" 
-          placeholder="Enter your email address..." 
-          class="fenzo-newsletter-input" 
-          required 
-        />
-        <button type="submit" class="btn-newsletter-submit">
-          Join VIP Circle
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- ==================== 11. HYPER-MODERN EDITORIAL FOOTER ==================== -->
-  <footer id="contact" class="fenzo-footer">
-    <div class="fenzo-footer-inner">
-      
-      <div class="fenzo-footer-top">
-        
-        <div class="fenzo-footer-brand">
-          <h3>
-            <span>FENZO</span>
-            <span class="fenzo-logo-dot"></span>
-          </h3>
-          <p>
-            High-performance bio-active facial creams formulated to strengthen your cellular barrier and unlock luminous, youthful skin longevity.
-          </p>
-          <div class="footer-lab-locations">
-            <span class="lab-pill">NYC LAB</span>
-            <span class="lab-pill">PARIS CLINICAL</span>
-            <span class="lab-pill">ZÜRICH BIO-ACTIVES</span>
+      <div class="newsletter-grid">
+        <div class="newsletter-jar-col fenzo-reveal">
+          <div class="newsletter-jar-float">
+            <img
+              src="images/hero-cream.png"
+              alt="FENZO Signature Bio-Active Cream Jar"
+              loading="lazy"
+            />
           </div>
         </div>
 
-        <div class="fenzo-footer-col">
-          <h4>The Creams</h4>
-          <ul>
-            <li><a href="#products">Hydra-Luxe Recovery</a></li>
-            <li><a href="#products">Peptide Radiance Cream</a></li>
-            <li><a href="#products">Botanical Night Infusion</a></li>
-            <li><a href="#products">The Discovery Trio</a></li>
-          </ul>
+        <div class="newsletter-form-col fenzo-reveal">
+          <h2 class="newsletter-heading">Our Newsletter</h2>
+          <p class="newsletter-sub">
+            Receive 15% off your first ritual order, clinical trial reports, and priority access to small-batch releases.
+          </p>
+          <form id="fenzo-newsletter-form" class="newsletter-form">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input
+              id="newsletter-email"
+              type="email"
+              placeholder="Enter your email address"
+              class="newsletter-input"
+              required
+            />
+            <button type="submit" class="newsletter-submit-btn">Subscribe</button>
+          </form>
+          <p id="newsletter-status" class="newsletter-status" role="status" aria-live="polite"></p>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="fenzo-footer-col">
-          <h4>Clinical Science</h4>
-          <ul>
-            <li><a href="#science">Bio-Identical Actives</a></li>
-            <li><a href="#science">Ceramide Bilayer Matrix</a></li>
-            <li><a href="#reviews">Dermatologist Trials</a></li>
-            <li><a href="#manifesto">The Fenzo Creed</a></li>
-          </ul>
+  <footer id="contact" class="site-footer">
+    <div class="footer-gradient-bar">
+      <div class="container footer-bar-inner">
+        <nav class="footer-links" aria-label="Footer Navigation">
+          <a href="#products">The Creams</a>
+          <a href="#stats">Foundations</a>
+          <a href="#science">Clinical Science</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="footer-labs">
+          <span class="footer-lab-pill">NYC Lab</span>
+          <span class="footer-lab-pill">Paris Clinical</span>
+          <span class="footer-lab-pill">Zürich Bio-Actives</span>
         </div>
-
-        <div class="fenzo-footer-col">
-          <h4>Standards</h4>
-          <ul>
-            <li><a href="#hero">100% Leaping Bunny Vegan</a></li>
-            <li><a href="#hero">Non-Comedogenic Purity</a></li>
-            <li><a href="#hero">FSC Recyclable Glass</a></li>
-            <li><a href="#faq">Replenishment Service</a></li>
-          </ul>
-        </div>
-
       </div>
+    </div>
 
-      <!-- Gigantic Architectural FENZO Watermark -->
-      <div class="fenzo-footer-watermark">
-        FENZO
+    <div class="footer-legal-strip">
+      <div class="container footer-legal-inner">
+        <span>© 2026 FENZO Skincare Laboratories Inc.</span>
+        <span>Clean Clinical Luxury • Leaping Bunny Certified Vegan</span>
       </div>
-
-      <div class="fenzo-footer-bottom">
-        <div>© 2026 FENZO Skincare Laboratories Inc. All rights reserved.</div>
-        <div>Formulated with Bio-Identical Actives • Clean Clinical Luxury</div>
-      </div>
-
     </div>
   </footer>
 
-  <!-- ==================== 12. MINI-CART DRAWER ==================== -->
+  <!-- ==================== 8. PRODUCT FORMULA QUICK-VIEW MODAL ==================== -->
+  <div id="fenzo-modal-backdrop" class="fenzo-modal-backdrop" hidden></div>
+  <div id="fenzo-product-modal" class="fenzo-product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" hidden>
+    <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close formula details">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-grid">
+      <div class="modal-img-stage">
+        <img id="modal-product-img" src="images/cream-hydra.jpg" alt="" />
+      </div>
+      <div class="modal-info">
+        <span class="modal-cat" id="modal-product-cat">Deep Barrier Defense</span>
+        <h3 class="modal-title" id="modal-product-title">Hydra-Luxe Recovery Cream</h3>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modal-product-price">$54.00</span>
+          <span class="modal-volume" id="modal-product-volume">50ml / 1.7 fl. oz.</span>
+        </div>
+        <p class="modal-desc" id="modal-product-desc"></p>
+        <ul class="modal-benefits" id="modal-product-benefits"></ul>
+        <div class="modal-actions">
+          <div class="qty-picker">
+            <button type="button" class="qty-btn" id="modal-qty-minus" aria-label="Decrease quantity">−</button>
+            <span class="qty-val" id="modal-qty-val">1</span>
+            <button type="button" class="qty-btn" id="modal-qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn-modal-add" id="modal-add-btn">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 9. MINI-CART DRAWER ==================== -->
   <div id="fenzo-cart-backdrop" class="fenzo-cart-backdrop"></div>
-  
+
   <aside id="fenzo-cart-drawer" class="fenzo-cart-drawer" aria-label="Shopping Bag">
-    
-    <!-- Drawer Header -->
     <div class="cart-header">
       <h3 class="cart-header-title">Your Bag</h3>
-      <button id="fenzo-cart-close" class="cart-close-btn" aria-label="Close Shopping Bag">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      <button type="button" id="fenzo-cart-close" class="cart-close-btn" aria-label="Close Shopping Bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
 
-    <!-- Free Shipping Progress -->
     <div class="cart-shipping-bar">
       <div id="fenzo-shipping-text" class="shipping-bar-text">
         Add <strong>$21.00</strong> more for complimentary express delivery.
       </div>
       <div class="shipping-bar-track">
-        <div id="fenzo-shipping-progress" class="shipping-bar-fill" style="width: 72%;"></div>
+        <div id="fenzo-shipping-progress" class="shipping-bar-fill"></div>
       </div>
     </div>
 
-    <!-- Items List -->
-    <div id="fenzo-cart-items-list" class="cart-items-container">
-      <!-- Items dynamically populated by fenzo.js -->
+    <div id="fenzo-cart-items-list" class="cart-items-container"></div>
+
+    <div id="fenzo-cart-empty-state" class="cart-empty-state" hidden>
+      <p>Your shopping bag is currently empty.</p>
+      <a href="#products" class="btn-empty-cta" id="cart-discover-link">Discover The Creams</a>
     </div>
 
-    <!-- Empty State Message -->
-    <div id="fenzo-cart-empty-state" style="display: none; padding: 3rem 1.75rem; text-align: center; color: var(--fenzo-muted);">
-      <p style="font-size: 1rem; margin-bottom: 1.5rem;">Your shopping bag is currently empty.</p>
-      <a href="#products" class="btn-fenzo-primary" onclick="document.getElementById('fenzo-cart-close').click();">
-        Discover The Creams
-      </a>
-    </div>
-
-    <!-- Drawer Footer -->
     <div class="cart-footer">
       <div class="cart-subtotal-row">
         <span class="cart-subtotal-label">Estimated Total</span>
         <span id="fenzo-cart-subtotal" class="cart-subtotal-val">$54.00</span>
       </div>
-      <button id="fenzo-checkout-btn" class="btn-checkout">
-        Proceed to Secure Checkout
+      <button type="button" id="fenzo-checkout-btn" class="btn-checkout">
+        Checkout
       </button>
-      <div style="text-align: center; margin-top: 0.75rem; font-size: 0.75rem; color: var(--fenzo-muted);">
-        🔒 256-bit encrypted checkout • 30-day money-back guarantee
+      <div class="cart-trust-note" id="cart-checkout-status">
+        256-bit encrypted checkout · 30-day guarantee
       </div>
     </div>
-
   </aside>
 
-  <!-- ==================== LIBRARIES & SCRIPTS ==================== -->
-  <!-- GSAP 3.12 + ScrollTrigger -->
+  <!-- ==================== LIBRARIES & RUNTIME ==================== -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-  <!-- FENZO High-Performance Runtime -->
   <script src="fenzo.js"></script>
-
 </body>
 </html>

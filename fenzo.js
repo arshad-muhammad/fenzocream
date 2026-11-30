@@ -1,10 +1,15 @@
 /**
- * FENZO Haute Skincare - High-Performance Interactive Runtime
- * Ultra-fast GSAP ScrollTrigger animations, smooth cart drawer, & reactive UI
+ * FENZO Haute Skincare — Editorial Interactive Runtime
+ * Hero formula pager, product formula modal, testimonial carousel, FAQ, & cart drawer
  */
 
 (function () {
   'use strict';
+
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // --- Cart State ---
   const cartState = {
@@ -13,12 +18,12 @@
         id: 'fenzo-hydra-luxe',
         name: 'Hydra-Luxe Recovery Cream',
         size: '50ml / 1.7 fl oz',
-        price: 54.00,
+        price: 54.0,
         qty: 1,
         image: 'images/cream-hydra.jpg'
       }
     ],
-    freeShippingThreshold: 75.00
+    freeShippingThreshold: 75.0
   };
 
   // --- Product Catalog ---
@@ -27,315 +32,499 @@
       id: 'fenzo-hydra-luxe',
       name: 'Hydra-Luxe Recovery Cream',
       category: 'Deep Barrier Defense',
-      tagline: '72-Hour Cellular Hydration & Ceramide Lock',
       price: '$54.00',
-      priceNum: 54.00,
+      priceNum: 54.0,
       image: 'images/cream-hydra.jpg',
-      badge: 'Best For Dehydrated Skin',
-      description: 'A transformative, velvety daily moisture cream powered by 5 bio-identical ceramides, multi-depth hyaluronic acid, and botanical squalane. Restores the lipid moisture barrier and plumps fine lines without any greasy residue.',
-      benefits: ['Instant 72H Epidermal Hydration', 'Reinforces Damaged Skin Barrier', 'Silky, Non-Comedogenic Finish'],
+      heroImage: 'images/hero-cream.png',
+      isCutout: true,
+      haloCode: '72H',
+      leftNote:
+        'Five molecular weights of hyaluronic acid and 5 bio-identical ceramides for unbroken 72-hour barrier lock.',
+      rightNote:
+        'Velvet-dew absorption in seconds. Dermatologist tested, fragrance-free, and strictly zero synthetic fillers.',
+      description:
+        'A transformative, velvety daily moisture cream powered by 5 bio-identical ceramides, multi-depth hyaluronic acid, and botanical squalane. Restores the lipid moisture barrier and plumps fine lines without any greasy residue.',
+      benefits: [
+        'Instant 72-Hour Epidermal Hydration Lock',
+        'Reinforces Compromised & Sensitive Skin Barrier',
+        'Dermatologist Tested • Non-Comedogenic • Fragrance Free'
+      ],
       volume: '50ml / 1.7 fl. oz.'
     },
     'peptide-radiance': {
       id: 'fenzo-peptide-radiance',
       name: 'Cellular Peptide Radiance Cream',
       category: 'Collagen & Firming Matrix',
-      tagline: 'Copper Tripeptide & Niacinamide Glow',
       price: '$58.00',
-      priceNum: 58.00,
+      priceNum: 58.0,
       image: 'images/cream-peptide.jpg',
-      badge: 'Clinically Proven Firming',
-      description: 'An advanced firming and brightening treatment cream infused with bio-mimetic peptides, stabilized Vitamin C, and 5% Niacinamide. Visibly smooths micro-creases, boosts elasticity, and imparts an ethereal glass-skin radiance.',
-      benefits: ['Noticeably Firms & Lifts Contour', 'Evens Skin Tone & Dark Spots', 'Boosts Natural Collagen Synthesis'],
+      heroImage: 'images/cream-peptide.jpg',
+      isCutout: false,
+      haloCode: '58',
+      leftNote:
+        'Bio-identical copper tripeptides and 5% niacinamide formulated to visibly firm dermal contours.',
+      rightNote:
+        'Stabilized botanical Vitamin C brightens tone and imparts a luminous, makeup-ready glass-skin finish.',
+      description:
+        'An advanced firming and brightening treatment cream infused with bio-mimetic peptides, stabilized Vitamin C, and 5% Niacinamide. Visibly smooths micro-creases, boosts elasticity, and imparts an ethereal glass-skin radiance.',
+      benefits: [
+        'Noticeably Firms & Lifts Facial Contour',
+        'Evens Skin Tone & Brightens Dullness',
+        'Supports Natural Collagen & Elastin Synthesis'
+      ],
       volume: '50ml / 1.7 fl. oz.'
     },
     'botanical-night': {
       id: 'fenzo-botanical-night',
       name: 'Botanical Night Infusion Cream',
       category: 'Overnight Cellular Repair',
-      tagline: 'Phyto-Retinol Bakuchiol & Deep Lipids',
       price: '$62.00',
-      priceNum: 62.00,
+      priceNum: 62.0,
       image: 'images/cream-botanical.jpg',
-      badge: 'Dermatologist Recommended',
-      description: 'A nutrient-dense nocturnal restorative balm that accelerates cellular turnover while you sleep. Formulated with gentle Bakuchiol (plant-based retinol alternative), cold-pressed Blue Tansy, and Evening Primrose oils.',
-      benefits: ['Zero Irritation Cellular Renewal', 'Soothes Redness & Micro-Inflammation', 'Wake Up to Restored, Supple Skin'],
+      heroImage: 'images/cream-botanical.jpg',
+      isCutout: false,
+      haloCode: '24H',
+      leftNote:
+        'Gentle phyto-retinol bakuchiol and cold-pressed blue tansy accelerate cellular turnover while you sleep.',
+      rightNote:
+        'Calms overnight micro-inflammation and redness so skin wakes plump, restored, and deeply cushioned.',
+      description:
+        'A nutrient-dense nocturnal restorative balm that accelerates cellular turnover while you sleep. Formulated with gentle Bakuchiol (plant-based retinol alternative), cold-pressed Blue Tansy, and Evening Primrose oils.',
+      benefits: [
+        'Zero-Irritation Overnight Cellular Renewal',
+        'Soothes Redness & Barrier Micro-Inflammation',
+        'Wake Up to Restored, Supple Skin Texture'
+      ],
       volume: '50ml / 1.7 fl. oz.'
     },
     'radiance-trio': {
       id: 'fenzo-radiance-trio',
       name: 'The Fenzo Discovery Trio',
-      category: 'The Complete Daily Ritual',
-      tagline: 'Hydra-Luxe + Peptide Radiance + Botanical Night',
+      category: 'Complete 24-Hour Ritual',
       price: '$148.00',
-      priceNum: 148.00,
+      priceNum: 148.0,
       image: 'images/cream-trio.jpg',
-      badge: 'Best Seller — Save $26',
-      description: 'The definitive clinical ritual for complete 24-hour skin transformation. Includes full-size jars of Hydra-Luxe for morning protection, Peptide Radiance for daytime luminosity, and Botanical Night Infusion for overnight repair.',
-      benefits: ['Complete 24-Hour Day & Night Regimen', 'Includes All 3 Full-Size Jars (3 x 50ml)', 'Complimentary Deluxe Skincare Spatula'],
-      volume: '3 x 50ml / Complete Set'
+      heroImage: 'images/cream-trio.jpg',
+      haloCode: '3X',
+      leftNote: '',
+      rightNote: '',
+      description:
+        'The definitive clinical ritual for complete 24-hour skin transformation. Includes full-size jars of Hydra-Luxe for morning protection, Peptide Radiance for daytime luminosity, and Botanical Night Infusion for overnight repair.',
+      benefits: [
+        'Complete 24-Hour Day & Night Regimen',
+        'Includes All 3 Full-Size Jars (3 × 50ml)',
+        'Save $26 Compared to Individual Jars'
+      ],
+      volume: '3 × 50ml / Complete Set'
     }
   };
 
-  let activeProductKey = 'hydra-luxe';
-  let productQty = 1;
+  const heroSlideKeys = ['hydra-luxe', 'peptide-radiance', 'botanical-night'];
+  let heroSlideIdx = 0;
 
-  // --- Initialize when DOM is ready ---
+  const reviews = [
+    {
+      initials: 'EV',
+      name: 'Dr. Elena Vance, MD',
+      role: 'Board-Certified Dermatologist, NYC',
+      quote:
+        '"The barrier repair capability of Hydra-Luxe is extraordinary. I recommend it to patients recovering from chemical peels, retinol sensitivity, or chronic dehydration. It calms redness within minutes."'
+    },
+    {
+      initials: 'ST',
+      name: 'Sophia Thorne',
+      role: 'Senior Beauty & Wellness Director',
+      quote:
+        '"The Cellular Peptide Radiance Cream is my holy grail daytime moisturizer. It gives that enviable lit-from-within glass skin finish without feeling heavy. Fine lines around my eyes softened dramatically."'
+    },
+    {
+      initials: 'MR',
+      name: 'Marcus Reed',
+      role: 'Clinical Aesthetic Practitioner',
+      quote:
+        '"Finally a restorative night cream that does not trigger breakouts. The Botanical Night Infusion resets tired, stressed skin overnight. I wake up with calm, plump, deeply nourished skin."'
+    }
+  ];
+  let activeReviewIdx = 0;
+  let activeModalKey = 'hydra-luxe';
+  let modalQty = 1;
+
   function init() {
     initHeroAnimations();
     initScrollAnimations();
-    initProductSlider();
-    initCartDrawer();
+    initHeroPager();
+    initProductActions();
+    initProductModal();
+    initTestimonials();
     initFAQAccordion();
+    initNewsletterForm();
     initMobileMenu();
+    initCartDrawer();
     initSmoothAnchors();
     renderCart();
   }
 
-  // --- GSAP Hero & Scroll Animations ---
+  // --- GSAP Animations (skipped if reduced motion is preferred) ---
   function initHeroAnimations() {
-    if (typeof gsap === 'undefined') return;
+    if (prefersReducedMotion || typeof gsap === 'undefined') return;
 
     if (typeof ScrollTrigger !== 'undefined') {
       gsap.registerPlugin(ScrollTrigger);
     }
 
-    // Hero entrance timeline
-    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    // Animate title lines
-    heroTl.fromTo(
-      '.hero-title-line',
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1.0, stagger: 0.15, delay: 0.1 }
-    );
+    tl.from('.title-half--left', { x: -30, opacity: 0, duration: 0.8 })
+      .from('.title-half--right', { x: 30, opacity: 0, duration: 0.8 }, '<')
+      .from('.hero-halo-disc', { scale: 0.9, opacity: 0, duration: 0.85 }, '-=0.55')
+      .from('.hero-bottom-grid', { y: 18, opacity: 0, duration: 0.65 }, '-=0.45');
 
-    heroTl.fromTo(
-      '.hero-subtitle-text',
-      { y: 25, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8 },
-      '-=0.6'
-    );
-
-    // Hero cream container entrance
-    heroTl.fromTo(
-      '.hero-cream-showcase',
-      { scale: 0.88, opacity: 0, y: 30 },
-      { scale: 1, opacity: 1, y: 0, duration: 1.2, ease: 'power2.out' },
-      '-=0.7'
-    );
-
-    // Subtle floating breathing animation on hero cream
-    gsap.to('.hero-cream-img', {
-      y: -12,
-      rotation: 1.2,
+    gsap.to('.hero-jar-img', {
+      y: -6,
       duration: 3.2,
       repeat: -1,
       yoyo: true,
       ease: 'sine.inOut'
     });
-
-    // GSAP ScrollTrigger for Hero Cream (smooth 3D tilt & parallax)
-    if (typeof ScrollTrigger !== 'undefined') {
-      gsap.to('.hero-cream-img', {
-        scrollTrigger: {
-          trigger: '#hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8
-        },
-        y: 80,
-        rotation: 3.5,
-        scale: 0.95,
-        opacity: 0.95,
-        ease: 'none'
-      });
-    }
   }
 
-  // --- Aesthetic Scroll-Based Animations ---
   function initScrollAnimations() {
-    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    if (prefersReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+      return;
+    }
 
-    // Manifesto Headline Horizontal Text Scrub
-    gsap.fromTo(
-      '.manifesto-headline',
-      { scale: 0.94, opacity: 0.8 },
-      {
-        scrollTrigger: {
-          trigger: '#manifesto',
-          start: 'top 80%',
-          end: 'bottom 40%',
-          scrub: 1
-        },
-        scale: 1.04,
-        opacity: 1,
-        ease: 'none'
-      }
-    );
-
-    // Red Section Glow & Glass Cards Stagger
-    gsap.fromTo(
-      '.fenzo-glass-card',
-      { y: 50, opacity: 0, scale: 0.95 },
-      {
-        scrollTrigger: {
-          trigger: '#reviews',
-          start: 'top 75%',
-          toggleActions: 'play none none none'
-        },
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        duration: 0.9,
-        stagger: 0.18,
-        ease: 'power3.out'
-      }
-    );
-
-    // Stats Cards Stagger
-    gsap.fromTo(
-      '.fenzo-stat-card',
-      { y: 40, opacity: 0 },
-      {
-        scrollTrigger: {
-          trigger: '#stats',
-          start: 'top 80%',
-          toggleActions: 'play none none none'
-        },
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: 'power2.out'
-      }
-    );
-
-    // General reveals
     gsap.utils.toArray('.fenzo-reveal').forEach((el) => {
-      gsap.fromTo(
-        el,
-        { opacity: 0, y: 35 },
-        {
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            toggleActions: 'play none none none'
-          },
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'power2.out'
-        }
-      );
+      gsap.from(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true
+        },
+        opacity: 0,
+        y: 24,
+        duration: 0.7,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity'
+      });
     });
 
-    // Refresh calculations
     setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 250);
+    }, 200);
   }
 
-  // --- Product Slider & Variant Switcher ---
-  function initProductSlider() {
-    const tabs = document.querySelectorAll('[data-product-tab]');
-    const qtyDisplay = document.getElementById('fenzo-product-qty');
-    const btnMinus = document.getElementById('fenzo-qty-minus');
-    const btnPlus = document.getElementById('fenzo-qty-plus');
-    const btnAdd = document.getElementById('fenzo-add-to-bag');
+  // --- Hero < 01 > Formula Pager ---
+  function initHeroPager() {
+    const prevBtn = document.getElementById('hero-prev-btn');
+    const nextBtn = document.getElementById('hero-next-btn');
+    const buyBtn = document.getElementById('hero-buy-btn');
 
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', (e) => {
-        e.preventDefault();
-        const key = tab.getAttribute('data-product-tab');
-        if (products[key]) {
-          switchProduct(key);
-        }
-      });
-    });
-
-    if (btnMinus) {
-      btnMinus.addEventListener('click', () => {
-        if (productQty > 1) {
-          productQty--;
-          if (qtyDisplay) qtyDisplay.textContent = productQty;
-        }
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        heroSlideIdx = (heroSlideIdx - 1 + heroSlideKeys.length) % heroSlideKeys.length;
+        renderHeroSlide();
       });
     }
 
-    if (btnPlus) {
-      btnPlus.addEventListener('click', () => {
-        productQty++;
-        if (qtyDisplay) qtyDisplay.textContent = productQty;
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        heroSlideIdx = (heroSlideIdx + 1) % heroSlideKeys.length;
+        renderHeroSlide();
       });
     }
 
-    if (btnAdd) {
-      btnAdd.addEventListener('click', () => {
-        const prod = products[activeProductKey];
+    if (buyBtn) {
+      buyBtn.addEventListener('click', () => {
+        const key = heroSlideKeys[heroSlideIdx];
+        const prod = products[key];
         if (!prod) return;
-        addToCart(prod, productQty);
+        addToCart(prod, 1);
         openCart();
-        showToast(`Added ${productQty}x ${prod.name} to your bag`);
+        showToast(`Added ${prod.name} to your bag`);
       });
     }
   }
 
-  function switchProduct(key) {
-    activeProductKey = key;
+  function renderHeroSlide() {
+    const key = heroSlideKeys[heroSlideIdx];
     const prod = products[key];
     if (!prod) return;
 
-    // Reset quantity
-    productQty = 1;
-    const qtyDisplay = document.getElementById('fenzo-product-qty');
-    if (qtyDisplay) qtyDisplay.textContent = '1';
+    const heroEl = document.getElementById('hero');
+    const jarLayer = document.getElementById('hero-jar-layer');
+    const jarImg = document.getElementById('hero-jar-img');
+    const haloNum = document.getElementById('hero-halo-num');
+    const slideIdxEl = document.getElementById('hero-slide-index');
+    const leftNoteEl = document.getElementById('hero-left-note');
+    const rightNoteEl = document.getElementById('hero-right-note');
+    const metaEl = document.getElementById('hero-active-meta');
 
-    // Update active tab style
-    document.querySelectorAll('[data-product-tab]').forEach((tab) => {
-      if (tab.getAttribute('data-product-tab') === key) {
-        tab.classList.add('is-active');
-      } else {
-        tab.classList.remove('is-active');
-      }
+    if (heroEl) heroEl.setAttribute('data-hero-theme', key);
+    if (slideIdxEl) slideIdxEl.textContent = String(heroSlideIdx + 1).padStart(2, '0');
+    if (haloNum) haloNum.textContent = prod.haloCode;
+    if (leftNoteEl) leftNoteEl.textContent = prod.leftNote;
+    if (rightNoteEl) rightNoteEl.textContent = prod.rightNote;
+    if (metaEl) metaEl.textContent = `${prod.name} (${prod.price})`;
+
+    if (jarImg) {
+      jarImg.style.opacity = '0';
+      setTimeout(() => {
+        jarImg.src = prod.heroImage;
+        jarImg.alt = `FENZO ${prod.name}`;
+        jarImg.classList.toggle('is-cutout', Boolean(prod.isCutout));
+        jarImg.classList.toggle('is-studio', !prod.isCutout);
+        if (jarLayer) {
+          jarLayer.classList.toggle('is-studio-mode', !prod.isCutout);
+        }
+        jarImg.style.opacity = '1';
+      }, 140);
+    }
+  }
+
+  // --- Product Card Quick Add & Formula Details ---
+  function initProductActions() {
+    document.querySelectorAll('[data-quick-add]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-quick-add');
+        const prod = products[key];
+        if (!prod) return;
+        addToCart(prod, 1);
+        openCart();
+        showToast(`Added ${prod.name} to your bag`);
+      });
     });
 
-    // Animate content change
-    const imgEl = document.getElementById('fenzo-featured-img');
-    const titleEl = document.getElementById('fenzo-product-title');
-    const priceEl = document.getElementById('fenzo-product-price');
-    const descEl = document.getElementById('fenzo-product-desc');
-    const badgeEl = document.getElementById('fenzo-product-badge');
-    const catEl = document.getElementById('fenzo-product-category');
+    document.querySelectorAll('[data-inspect-product]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-inspect-product');
+        if (products[key]) openProductModal(key);
+      });
+    });
+  }
 
-    if (typeof gsap !== 'undefined') {
-      gsap.to([imgEl, titleEl, priceEl, descEl], {
-        opacity: 0,
-        y: -10,
-        duration: 0.2,
-        onComplete: () => {
-          if (imgEl) imgEl.src = prod.image;
-          if (titleEl) titleEl.textContent = prod.name;
-          if (priceEl) priceEl.textContent = prod.price;
-          if (descEl) descEl.textContent = prod.description;
-          if (badgeEl) badgeEl.textContent = prod.badge;
-          if (catEl) catEl.textContent = prod.category;
+  function initProductModal() {
+    const backdrop = document.getElementById('fenzo-modal-backdrop');
+    const closeBtn = document.getElementById('modal-close-btn');
+    const qtyMinus = document.getElementById('modal-qty-minus');
+    const qtyPlus = document.getElementById('modal-qty-plus');
+    const qtyVal = document.getElementById('modal-qty-val');
+    const addBtn = document.getElementById('modal-add-btn');
 
-          gsap.fromTo(
-            [imgEl, titleEl, priceEl, descEl],
-            { opacity: 0, y: 15 },
-            { opacity: 1, y: 0, duration: 0.4, stagger: 0.05, ease: 'power2.out' }
-          );
+    if (backdrop) backdrop.addEventListener('click', closeProductModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeProductModal);
+
+    if (qtyMinus) {
+      qtyMinus.addEventListener('click', () => {
+        if (modalQty > 1) {
+          modalQty--;
+          if (qtyVal) qtyVal.textContent = String(modalQty);
         }
       });
-    } else {
-      if (imgEl) imgEl.src = prod.image;
-      if (titleEl) titleEl.textContent = prod.name;
-      if (priceEl) priceEl.textContent = prod.price;
-      if (descEl) descEl.textContent = prod.description;
-      if (badgeEl) badgeEl.textContent = prod.badge;
-      if (catEl) catEl.textContent = prod.category;
     }
+
+    if (qtyPlus) {
+      qtyPlus.addEventListener('click', () => {
+        modalQty++;
+        if (qtyVal) qtyVal.textContent = String(modalQty);
+      });
+    }
+
+    if (addBtn) {
+      addBtn.addEventListener('click', () => {
+        const prod = products[activeModalKey];
+        if (!prod) return;
+        addToCart(prod, modalQty);
+        closeProductModal();
+        openCart();
+        showToast(`Added ${modalQty}× ${prod.name} to your bag`);
+      });
+    }
+  }
+
+  function openProductModal(key) {
+    const prod = products[key];
+    if (!prod) return;
+    activeModalKey = key;
+    modalQty = 1;
+
+    const modal = document.getElementById('fenzo-product-modal');
+    const backdrop = document.getElementById('fenzo-modal-backdrop');
+    const imgEl = document.getElementById('modal-product-img');
+    const catEl = document.getElementById('modal-product-cat');
+    const titleEl = document.getElementById('modal-product-title');
+    const priceEl = document.getElementById('modal-product-price');
+    const volEl = document.getElementById('modal-product-volume');
+    const descEl = document.getElementById('modal-product-desc');
+    const benefitsEl = document.getElementById('modal-product-benefits');
+    const qtyVal = document.getElementById('modal-qty-val');
+
+    if (imgEl) {
+      imgEl.src = prod.image;
+      imgEl.alt = prod.name;
+    }
+    if (catEl) catEl.textContent = prod.category;
+    if (titleEl) titleEl.textContent = prod.name;
+    if (priceEl) priceEl.textContent = prod.price;
+    if (volEl) volEl.textContent = prod.volume;
+    if (descEl) descEl.textContent = prod.description;
+    if (qtyVal) qtyVal.textContent = '1';
+
+    if (benefitsEl) {
+      benefitsEl.innerHTML = prod.benefits.map((b) => `<li>${b}</li>`).join('');
+    }
+
+    if (backdrop) backdrop.hidden = false;
+    if (modal) modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProductModal() {
+    const modal = document.getElementById('fenzo-product-modal');
+    const backdrop = document.getElementById('fenzo-modal-backdrop');
+    if (backdrop) backdrop.hidden = true;
+    if (modal) modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  // --- Testimonials Carousel ---
+  function initTestimonials() {
+    const prevBtn = document.getElementById('review-prev');
+    const nextBtn = document.getElementById('review-next');
+    const dots = document.querySelectorAll('[data-review-idx]');
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        activeReviewIdx = (activeReviewIdx - 1 + reviews.length) % reviews.length;
+        renderReview();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        activeReviewIdx = (activeReviewIdx + 1) % reviews.length;
+        renderReview();
+      });
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-review-idx'), 10);
+        if (!Number.isNaN(idx) && reviews[idx]) {
+          activeReviewIdx = idx;
+          renderReview();
+        }
+      });
+    });
+  }
+
+  function renderReview() {
+    const rev = reviews[activeReviewIdx];
+    if (!rev) return;
+
+    const avatarEl = document.getElementById('review-avatar');
+    const nameEl = document.getElementById('review-name');
+    const roleEl = document.getElementById('review-role');
+    const quoteEl = document.getElementById('review-quote');
+
+    if (avatarEl) avatarEl.textContent = rev.initials;
+    if (nameEl) nameEl.textContent = rev.name;
+    if (roleEl) roleEl.textContent = rev.role;
+    if (quoteEl) quoteEl.textContent = rev.quote;
+
+    document.querySelectorAll('[data-review-idx]').forEach((dot) => {
+      const idx = parseInt(dot.getAttribute('data-review-idx'), 10);
+      dot.classList.toggle('is-active', idx === activeReviewIdx);
+    });
+  }
+
+  // --- FAQ Accordion ---
+  function initFAQAccordion() {
+    const faqItems = document.querySelectorAll('.fenzo-faq-item');
+
+    faqItems.forEach((item) => {
+      const qBtn = item.querySelector('.fenzo-faq-q');
+      const ansEl = item.querySelector('.fenzo-faq-a');
+      if (!qBtn || !ansEl) return;
+
+      qBtn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+
+        faqItems.forEach((other) => {
+          if (other !== item) {
+            other.classList.remove('is-open');
+            const otherBtn = other.querySelector('.fenzo-faq-q');
+            const otherAns = other.querySelector('.fenzo-faq-a');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+            if (otherAns) otherAns.style.maxHeight = null;
+          }
+        });
+
+        if (isOpen) {
+          item.classList.remove('is-open');
+          qBtn.setAttribute('aria-expanded', 'false');
+          ansEl.style.maxHeight = null;
+        } else {
+          item.classList.add('is-open');
+          qBtn.setAttribute('aria-expanded', 'true');
+          ansEl.style.maxHeight = ansEl.scrollHeight + 'px';
+        }
+      });
+    });
+  }
+
+  // --- Newsletter Inline Submission ---
+  function initNewsletterForm() {
+    const form = document.getElementById('fenzo-newsletter-form');
+    const emailInput = document.getElementById('newsletter-email');
+    const statusEl = document.getElementById('newsletter-status');
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = emailInput ? emailInput.value.trim() : '';
+      if (!email) return;
+      if (statusEl) {
+        statusEl.textContent =
+          'Welcome to the Fenzo Circle. Your 15% ritual code is FENZO15.';
+      }
+      form.reset();
+      showToast('Subscribed — welcome code: FENZO15');
+    });
+  }
+
+  // --- Mobile Navigation Menu ---
+  function initMobileMenu() {
+    const toggleBtn = document.getElementById('fenzo-mobile-toggle');
+    const menuEl = document.getElementById('fenzo-mobile-menu');
+    if (!toggleBtn || !menuEl) return;
+
+    function openMenu() {
+      menuEl.hidden = false;
+      toggleBtn.classList.add('is-active');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMenu() {
+      menuEl.hidden = true;
+      toggleBtn.classList.remove('is-active');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (menuEl.hidden) openMenu();
+      else closeMenu();
+    });
+
+    menuEl.querySelectorAll('.mobile-menu-link').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menuEl.hidden && !menuEl.contains(e.target) && !toggleBtn.contains(e.target)) {
+        closeMenu();
+      }
+    });
   }
 
   // --- Cart Drawer Implementation ---
@@ -343,6 +532,9 @@
     const cartTriggers = document.querySelectorAll('[data-open-cart]');
     const cartCloseBtn = document.getElementById('fenzo-cart-close');
     const cartBackdrop = document.getElementById('fenzo-cart-backdrop');
+    const discoverLink = document.getElementById('cart-discover-link');
+    const checkoutBtn = document.getElementById('fenzo-checkout-btn');
+    const checkoutStatus = document.getElementById('cart-checkout-status');
 
     cartTriggers.forEach((btn) => {
       btn.addEventListener('click', (e) => {
@@ -351,16 +543,29 @@
       });
     });
 
-    if (cartCloseBtn) {
-      cartCloseBtn.addEventListener('click', closeCart);
-    }
-    if (cartBackdrop) {
-      cartBackdrop.addEventListener('click', closeCart);
+    if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCart);
+    if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
+    if (discoverLink) discoverLink.addEventListener('click', closeCart);
+
+    if (checkoutBtn) {
+      checkoutBtn.addEventListener('click', () => {
+        if (cartState.items.length === 0) return;
+        const total = cartState.items
+          .reduce((sum, item) => sum + item.price * item.qty, 0)
+          .toFixed(2);
+        if (checkoutStatus) {
+          checkoutStatus.textContent = `Demo checkout ready ($${total}). Connect your payment provider to complete orders.`;
+          checkoutStatus.style.color = 'var(--ruby)';
+        }
+        showToast(`Order summary prepared ($${total})`);
+      });
     }
 
-    // Escape key closes cart
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeCart();
+      if (e.key === 'Escape') {
+        closeCart();
+        closeProductModal();
+      }
     });
   }
 
@@ -372,13 +577,9 @@
     backdrop.style.display = 'block';
     drawer.style.display = 'flex';
 
-    if (typeof gsap !== 'undefined') {
-      gsap.to(backdrop, { opacity: 1, duration: 0.3 });
-      gsap.fromTo(
-        drawer,
-        { x: '100%' },
-        { x: '0%', duration: 0.45, ease: 'power3.out' }
-      );
+    if (!prefersReducedMotion && typeof gsap !== 'undefined') {
+      gsap.to(backdrop, { opacity: 1, duration: 0.25 });
+      gsap.fromTo(drawer, { x: '100%' }, { x: '0%', duration: 0.38, ease: 'power3.out' });
     } else {
       backdrop.style.opacity = '1';
       drawer.style.transform = 'translateX(0)';
@@ -389,19 +590,19 @@
   function closeCart() {
     const drawer = document.getElementById('fenzo-cart-drawer');
     const backdrop = document.getElementById('fenzo-cart-backdrop');
-    if (!drawer || !backdrop) return;
+    if (!drawer || !backdrop || drawer.style.display === 'none') return;
 
-    if (typeof gsap !== 'undefined') {
+    if (!prefersReducedMotion && typeof gsap !== 'undefined') {
       gsap.to(backdrop, {
         opacity: 0,
-        duration: 0.3,
+        duration: 0.25,
         onComplete: () => {
           backdrop.style.display = 'none';
         }
       });
       gsap.to(drawer, {
         x: '100%',
-        duration: 0.35,
+        duration: 0.3,
         ease: 'power3.in',
         onComplete: () => {
           drawer.style.display = 'none';
@@ -454,39 +655,29 @@
     const emptyMsg = document.getElementById('fenzo-cart-empty-state');
     const checkoutBtn = document.getElementById('fenzo-checkout-btn');
 
-    // Calculate totals
     const totalItems = cartState.items.reduce((sum, item) => sum + item.qty, 0);
-    const subtotal = cartState.items.reduce(
-      (sum, item) => sum + item.price * item.qty,
-      0
-    );
+    const subtotal = cartState.items.reduce((sum, item) => sum + item.price * item.qty, 0);
 
     countBadges.forEach((b) => {
-      b.textContent = totalItems;
+      b.textContent = String(totalItems);
     });
 
     if (subtotalEl) {
       subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
     }
 
-    // Free shipping progress calculation
     const remaining = cartState.freeShippingThreshold - subtotal;
-    const progressPercent = Math.min(
-      100,
-      (subtotal / cartState.freeShippingThreshold) * 100
-    );
+    const progressScale = Math.min(1, Math.max(0, subtotal / cartState.freeShippingThreshold));
 
     if (progressBar) {
-      progressBar.style.width = `${progressPercent}%`;
+      progressBar.style.transform = `scaleX(${progressScale})`;
     }
 
     if (shippingText) {
       if (remaining <= 0) {
-        shippingText.innerHTML = `<strong>✨ Free Express Delivery unlocked!</strong>`;
+        shippingText.innerHTML = '<strong>Free Express Delivery unlocked.</strong>';
       } else {
-        shippingText.innerHTML = `Add <strong>$${remaining.toFixed(
-          2
-        )}</strong> more for complimentary express delivery.`;
+        shippingText.innerHTML = `Add <strong>$${remaining.toFixed(2)}</strong> more for complimentary express delivery.`;
       }
     }
 
@@ -494,21 +685,13 @@
 
     if (cartState.items.length === 0) {
       listEl.innerHTML = '';
-      if (emptyMsg) emptyMsg.style.display = 'block';
-      if (checkoutBtn) {
-        checkoutBtn.setAttribute('disabled', 'disabled');
-        checkoutBtn.style.opacity = '0.5';
-        checkoutBtn.style.pointerEvents = 'none';
-      }
+      if (emptyMsg) emptyMsg.hidden = false;
+      if (checkoutBtn) checkoutBtn.disabled = true;
       return;
     }
 
-    if (emptyMsg) emptyMsg.style.display = 'none';
-    if (checkoutBtn) {
-      checkoutBtn.removeAttribute('disabled');
-      checkoutBtn.style.opacity = '1';
-      checkoutBtn.style.pointerEvents = 'auto';
-    }
+    if (emptyMsg) emptyMsg.hidden = true;
+    if (checkoutBtn) checkoutBtn.disabled = false;
 
     listEl.innerHTML = cartState.items
       .map(
@@ -520,16 +703,16 @@
         <div class="cart-item-info">
           <div class="cart-item-top">
             <h4 class="cart-item-title">${item.name}</h4>
-            <button class="cart-item-del-btn" data-del-item="${index}" aria-label="Remove item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+            <button type="button" class="cart-item-del-btn" data-del-item="${index}" aria-label="Remove item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
             </button>
           </div>
           <div class="cart-item-size">${item.size}</div>
           <div class="cart-item-btm">
             <div class="cart-item-qty-control">
-              <button class="cart-qty-btn minus" data-qty-change="-1" data-item-idx="${index}">−</button>
+              <button type="button" class="cart-qty-btn minus" data-qty-change="-1" data-item-idx="${index}" aria-label="Decrease quantity">−</button>
               <span class="cart-qty-num">${item.qty}</span>
-              <button class="cart-qty-btn plus" data-qty-change="1" data-item-idx="${index}">+</button>
+              <button type="button" class="cart-qty-btn plus" data-qty-change="1" data-item-idx="${index}" aria-label="Increase quantity">+</button>
             </div>
             <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</div>
           </div>
@@ -539,10 +722,8 @@
       )
       .join('');
 
-    // Attach listeners to cart items
     listEl.querySelectorAll('[data-qty-change]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
+      btn.addEventListener('click', () => {
         const idx = parseInt(btn.getAttribute('data-item-idx'), 10);
         const change = parseInt(btn.getAttribute('data-qty-change'), 10);
         updateItemQty(idx, change);
@@ -550,81 +731,11 @@
     });
 
     listEl.querySelectorAll('[data-del-item]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
+      btn.addEventListener('click', () => {
         const idx = parseInt(btn.getAttribute('data-del-item'), 10);
         removeItem(idx);
       });
     });
-  }
-
-  // --- FAQ Accordion ---
-  function initFAQAccordion() {
-    const faqItems = document.querySelectorAll('.fenzo-faq-item');
-
-    faqItems.forEach((item) => {
-      const qBtn = item.querySelector('.fenzo-faq-q');
-      const ansEl = item.querySelector('.fenzo-faq-a');
-      if (!qBtn || !ansEl) return;
-
-      qBtn.addEventListener('click', () => {
-        const isOpen = item.classList.contains('is-open');
-
-        // Close all others
-        faqItems.forEach((other) => {
-          if (other !== item) {
-            other.classList.remove('is-open');
-            const otherAns = other.querySelector('.fenzo-faq-a');
-            if (otherAns) otherAns.style.maxHeight = null;
-          }
-        });
-
-        if (isOpen) {
-          item.classList.remove('is-open');
-          ansEl.style.maxHeight = null;
-        } else {
-          item.classList.add('is-open');
-          ansEl.style.maxHeight = ansEl.scrollHeight + 'px';
-        }
-      });
-    });
-  }
-
-  // --- Mobile Navigation Menu ---
-  function initMobileMenu() {
-    const toggleBtn = document.getElementById('fenzo-mobile-toggle');
-    const menuEl = document.getElementById('fenzo-mobile-menu');
-    if (!toggleBtn || !menuEl) return;
-
-    toggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = menuEl.classList.contains('is-open');
-      if (isOpen) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
-
-    menuEl.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!menuEl.contains(e.target) && !toggleBtn.contains(e.target)) {
-        closeMenu();
-      }
-    });
-
-    function openMenu() {
-      menuEl.classList.add('is-open');
-      toggleBtn.classList.add('is-active');
-    }
-
-    function closeMenu() {
-      menuEl.classList.remove('is-open');
-      toggleBtn.classList.remove('is-active');
-    }
   }
 
   // --- Smooth Anchor Navigation ---
@@ -632,11 +743,14 @@
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
-        if (href === '#' || href === '') return;
+        if (!href || href === '#') return;
         const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start'
+          });
         }
       });
     });
@@ -659,7 +773,6 @@
     }, 3200);
   }
 
-  // Run init on DOMContentLoaded or immediately if ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
